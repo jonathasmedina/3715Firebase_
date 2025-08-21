@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "900861340401",
+    "project_id": "esseapagar-cb6ed",
+    "storage_bucket": "esseapagar-cb6ed.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900861340401:android:38139bae25dc5b4bce1750",
+        "android_client_info": {
+          "package_name": "com.example.a3715firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJ6JkjKu1VzKGY0A_aBvdLjfcYgBkSNiA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
