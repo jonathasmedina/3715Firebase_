@@ -16,6 +16,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var btLogar: Button
     private lateinit var btCriar: Button
+    private lateinit var btRecSenha: Button
     private lateinit var mAuth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,8 +25,24 @@ class MainActivity : AppCompatActivity() {
 
         btLogar = findViewById(R.id.buttonLogar)
         btCriar = findViewById(R.id.buttonCriarUsuario)
+        btRecSenha = findViewById(R.id.buttonRecSenha)
 
         mAuth = Firebase.auth
+
+        //rec senha
+        btRecSenha.setOnClickListener {
+            mAuth.sendPasswordResetEmail("jonathas.medina@ifms.edu.br")
+                .addOnCompleteListener {
+                    if(it.isSuccessful)
+                    {
+                        Toast.makeText(this,"Link enviado no email.", Toast.LENGTH_SHORT).show()
+                    }
+                    else{
+                        Toast.makeText(this,"Erro.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+        }
 
         //criar usuário
         btCriar.setOnClickListener {
@@ -42,8 +59,7 @@ class MainActivity : AppCompatActivity() {
                         "Usuário criado com sucesso", Toast.LENGTH_SHORT).show()
                 }
                 else{
-                    Toast.makeText(this,
-                        "Erro ao criar usuário", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this,"Erro ao criar usuário", Toast.LENGTH_SHORT).show()
                 }
             }
         }
